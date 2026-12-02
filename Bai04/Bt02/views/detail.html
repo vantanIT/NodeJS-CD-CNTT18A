@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm | TAN TECH LAB</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="/products" class="brand">TAN<span>TECH</span> LAB.</a>
+        <nav>
+            <a href="/products">Cửa hàng</a>
+            <a href="/products#collection">Bộ sưu tập</a>
+        </nav>
+        <span class="top-note">PRODUCT DETAIL</span>
+    </header>
+
+    <main class="container detail-container">
+        <a href="/products" class="back-link">← Quay lại cửa hàng</a>
+
+        <div id="detail-content" class="detail-layout">
+            <p>Đang tải thông tin sản phẩm...</p>
+        </div>
+
+        <p id="detail-message" class="message"></p>
+    </main>
+
+    <footer>
+        <a href="/products" class="brand">TAN<span>TECH</span> LAB.</a>
+        <p>Student project · Express.js · Node.js</p>
+        <p>© 2026 TAN TECH LAB</p>
+    </footer>
+
+    <script>
+        const detailContent = document.getElementById('detail-content');
+        const detailMessage = document.getElementById('detail-message');
+
+        async function loadDetail() {
+            const id = window.location.pathname.split('/').pop();
+
+            try {
+                const response = await fetch('/api/products/' + encodeURIComponent(id));
+                const product = await response.json();
+
+                if (!response.ok) {
+                    detailContent.innerHTML = '';
+                    detailMessage.textContent =
+                        product.message || 'Không tìm thấy sản phẩm.';
+                    return;
+                }
+
+                const image = document.createElement('img');
+                image.src = product.image;
+                image.alt = product.name;
+                image.className = 'detail-image';
+                image.onerror = () => {
+                    image.src = 'https://placehold.co/800x600?text=TAN+TECH+LAB';
+                };
+
+                const info = document.createElement('div');
+                info.className = 'detail-info';
+
+                const category = document.createElement('span');
+                category.className = 'category';
+                category.textContent = product.category;
+
+                const name = document.createElement('h1');
+                name.textContent = product.name;
+
+                const description = document.createElement('p');
+                description.textContent = product.description;
+
+                const price = document.createElement('strong');
+                price.className = 'detail-price';
+                price.textContent =
+                    new Intl.NumberFormat('vi-VN').format(product.price) + ' ₫';
+
+                const note = document.createElement('p');
+                note.className = 'detail-note';
+                note.textContent =
+                    'Sản phẩm thuộc bộ sưu tập mô phỏng TAN TECH LAB. Giá bán chỉ là dữ liệu minh họa cho bài thực hành.';
+
+                info.append(category, name, description, price, note);
+                detailContent.replaceChildren(image, info);
+
+                document.title = product.name + ' | TAN TECH LAB';
+            } catch (error) {
+                detailContent.innerHTML = '';
+                detailMessage.textContent = 'Không thể kết nối đến máy chủ.';
+                console.error(error);
+            }
+        }
+
+        loadDetail();
+    </script>
+</body>
+</html>
