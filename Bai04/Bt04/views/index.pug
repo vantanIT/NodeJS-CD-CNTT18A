@@ -1,0 +1,23 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Ứng dụng tính điểm học tập
+    link(rel="stylesheet" href="/style.css")
+  body
+    main.container
+      h1 TÍNH ĐIỂM HỌC TẬP
+      p Nhập thông tin và điểm số của sinh viên
+      if error
+        p.error= error
+      form(action="/calculate" method="POST")
+        label(for="name") Họ và tên
+        input#name(type="text" name="name" required value=form.name || "")
+        label(for="regular") Điểm thường xuyên (20%)
+        input#regular(type="number" name="regular" min="0" max="10" step="0.1" required value=form.regular || "")
+        label(for="midterm") Điểm giữa kỳ (30%)
+        input#midterm(type="number" name="midterm" min="0" max="10" step="0.1" required value=form.midterm || "")
+        label(for="finalExam") Điểm cuối kỳ (50%)
+        input#finalExam(type="number" name="finalExam" min="0" max="10" step="0.1" required value=form.finalExam || "")
+        button(type="submit") Tính điểm

@@ -1,0 +1,17 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Kết quả học tập
+    link(rel="stylesheet" href="/style.css")
+  body
+    main.container
+      h1 KẾT QUẢ HỌC TẬP
+      h2= name
+      p Điểm thường xuyên: #{regular}
+      p Điểm giữa kỳ: #{midterm}
+      p Điểm cuối kỳ: #{finalExam}
+      p.average Điểm trung bình: #{average}
+      p.classification Xếp loại: #{classification}
+      a.button(href="/") Tính lại
