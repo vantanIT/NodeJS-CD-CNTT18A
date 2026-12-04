@@ -1,0 +1,35 @@
+
+extends layout
+
+block content
+  if book
+    .detail-card
+      a.back-link(href="/books") ← Quay lại danh sách
+      h1= book.title
+      p.detail-subtitle Thông tin chi tiết sách
+
+      .detail-grid
+        .detail-item
+          span Mã sách
+          strong= book.id
+        .detail-item
+          span Tác giả
+          strong= book.author
+        .detail-item
+          span Thể loại
+          strong= book.category
+        .detail-item
+          span Năm xuất bản
+          strong= book.year
+        .detail-item
+          span Số lượng
+          strong= book.quantity
+
+      .detail-actions
+        a.btn.btn-warning(href="/books/" + book.id + "/edit") Chỉnh sửa
+        a.btn.btn-light(href="/books") Quay lại
+  else
+    .empty-state
+      h1 Không tìm thấy sách
+      p Quyển sách không tồn tại hoặc đã bị xóa.
+      a.btn.btn-primary(href="/books") Về danh sách

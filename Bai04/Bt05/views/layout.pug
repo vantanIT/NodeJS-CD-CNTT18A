@@ -1,0 +1,19 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title + ' | Thư viện sách'
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    header.header
+      .container
+        a.logo(href="/books") BOOKSTORE
+        nav
+          a(href="/books") Danh sách sách
+          a(href="/books/add") Thêm sách
+    main.container
+      block content
+    footer.footer
+      p Bài thực hành Express Framework - Quản lý thư viện

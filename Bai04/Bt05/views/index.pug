@@ -1,0 +1,47 @@
+
+extends layout
+
+block content
+  .page-heading
+    div
+      h1 Quản lý thư viện sách
+      p Quản lý danh mục và số lượng sách trong thư viện.
+    a.btn.btn-primary(href="/books/add") + Thêm sách
+
+  form.search-form(action="/books" method="GET")
+    input(type="text" name="keyword" placeholder="Tìm theo tên sách, tác giả..." value=keyword)
+    button.btn.btn-dark(type="submit") Tìm kiếm
+    if keyword
+      a.btn.btn-light(href="/books") Xóa tìm kiếm
+
+  .table-wrapper
+    table
+      thead
+        tr
+          th Mã
+          th Tên sách
+          th Tác giả
+          th Thể loại
+          th Năm XB
+          th Số lượng
+          th Thao tác
+      tbody
+        if books.length
+          each book in books
+            tr
+              td= book.id
+              td.book-title= book.title
+              td= book.author
+              td
+                span.category= book.category
+              td= book.year
+              td= book.quantity
+              td.actions
+                a.btn.btn-small.btn-info(href="/books/" + book.id) Xem
+                a.btn.btn-small.btn-warning(href="/books/" + book.id + "/edit") Sửa
+                form.inline-form(action="/books/" + book.id + "/delete" method="POST" onsubmit="return confirm('Bạn chắc chắn muốn xóa sách này?')")
+                  button.btn.btn-small.btn-danger(type="submit") Xóa
+        else
+          tr
+            td.empty(colspan="7") Không tìm thấy sách phù hợp.
+  p.result-count Tổng số kết quả: #{books.length} quyển sách

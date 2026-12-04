@@ -1,0 +1,39 @@
+
+extends layout
+
+block content
+  .form-card
+    a.back-link(href="/books") ← Quay lại danh sách
+    h1= title
+    p.form-description Nhập đầy đủ thông tin sách bên dưới.
+
+    if errors && errors.length
+      .error-box
+        ul
+          each error in errors
+            li= error
+
+    form.book-form(action=action method="POST")
+      .form-group
+        label(for="title") Tên sách
+        input#title(type="text" name="title" required maxlength="150" value=book ? book.title : "")
+
+      .form-group
+        label(for="author") Tác giả
+        input#author(type="text" name="author" required maxlength="100" value=book ? book.author : "")
+
+      .form-group
+        label(for="category") Thể loại
+        input#category(type="text" name="category" required maxlength="80" value=book ? book.category : "")
+
+      .form-row
+        .form-group
+          label(for="year") Năm xuất bản
+          input#year(type="number" name="year" required min="1" max=new Date().getFullYear() value=book ? book.year : "")
+        .form-group
+          label(for="quantity") Số lượng
+          input#quantity(type="number" name="quantity" required min="0" value=book ? book.quantity : "")
+
+      .form-actions
+        button.btn.btn-primary(type="submit") Lưu thông tin
+        a.btn.btn-light(href="/books") Hủy
